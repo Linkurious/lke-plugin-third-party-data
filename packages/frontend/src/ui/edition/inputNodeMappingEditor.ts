@@ -157,14 +157,25 @@ export class InputNodeMappingEditor extends AbstractMappingEditor {
 
     addSelect(
       parent,
-      {label: STRINGS.ui.inputMappingEditor.neighborNodeCategoryLabel},
+      {
+        label: STRINGS.ui.inputMappingEditor.neighborNodeCategoryLabel,
+        selectedKey:
+          this.newModel.type === 'neighborProperty' &&
+          this.newModel.inputNodeCategory !== undefined &&
+          categories.includes(this.newModel.inputNodeCategory)
+            ? this.newModel.inputNodeCategory
+            : undefined
+      },
       'search-mapping-neighbor-category-select',
       categories.map((category) => ({key: category, value: category})),
       (neighborNodeCategory) => {
         propertyContainer.replaceChildren();
         if (this.newModel.type === 'neighborProperty') {
+          // only forget the selected property if the category actually changed
+          if (this.newModel.inputNodeCategory !== neighborNodeCategory) {
+            delete this.newModel.inputPropertyKey;
+          }
           this.newModel.inputNodeCategory = neighborNodeCategory;
-          delete this.newModel.inputPropertyKey;
         }
         void this.addNeighborNodePropertySelect(propertyContainer, neighborNodeCategory);
       }
@@ -208,6 +219,12 @@ export class InputNodeMappingEditor extends AbstractMappingEditor {
     label: string,
     onSelect: (propertyKey: string) => void
   ): void {
+    // keep the previously selected property if still compatible with the selected search query field
+    let selectedKey: string | undefined;
+    if (this.newModel.type === 'property' || this.newModel.type === 'neighborProperty') {
+      selectedKey = this.newModel.inputPropertyKey;
+      delete this.newModel.inputPropertyKey;
+    }
     const targetFieldType = this.getTargetField()?.type;
     if (!targetFieldType) {
       return;
@@ -218,7 +235,7 @@ export class InputNodeMappingEditor extends AbstractMappingEditor {
         key: p.propertyKey,
         value: `${nodeSchema.itemType}.${p.propertyKey} (${p.type})`
       }));
-    addSelect(parent, {label: label}, selectId, properties, onSelect);
+    addSelect(parent, {label: label, selectedKey: selectedKey}, selectId, properties, onSelect);
   }
 
   protected renderMappingEntry(
