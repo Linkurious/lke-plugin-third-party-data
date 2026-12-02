@@ -13,6 +13,7 @@ import {SearchSuccessState, UrlParams} from './urlParams';
 import {Configuration} from './configuration';
 import {$elem} from './ui/uiUtils.ts';
 import {BulkCreateHelper} from './api/bulkCreateHelper.ts';
+import {canWrite} from './accessRights.ts';
 
 export class ServiceFacade {
   private readonly urlParams;
@@ -20,6 +21,7 @@ export class ServiceFacade {
   public readonly api: API;
   public readonly schema: Schema;
   public readonly config: Configuration;
+  private currentUser: User | undefined;
 
   public constructor() {
     this.api = new API();
@@ -40,6 +42,7 @@ export class ServiceFacade {
         try {
           const rCurrentUser = await this.getCurrentUser();
           if (rCurrentUser.isSuccess()) {
+            this.currentUser = rCurrentUser.body;
             // initialize ui (bind buttons etc)
             this.ui.init(rCurrentUser.body);
 
@@ -114,6 +117,24 @@ export class ServiceFacade {
       await this.config.saveExistingIntegration(newModel);
       p.update(STRINGS.ui.global.done);
     });
+  }
+
+  /**
+   * Whether the current user has write access, in the integration's data-source, to the
+   * integration's output node category and edge type, plus the given additional node categories
+   * and edge types (e.g. those of the result neighbors).
+   */
+  public canImport(
+    integration: IntegrationModelPublic,
+    additionalNodeCategories: string[] = [],
+    additionalEdgeTypes: string[] = []
+  ): boolean {
+    return canWrite(
+      this.currentUser,
+      integration.sourceKey,
+      [integration.outputNodeCategory, ...additionalNodeCategories],
+      [integration.outputEdgeType, ...additionalEdgeTypes]
+    );
   }
 
   public async importSearchResults(

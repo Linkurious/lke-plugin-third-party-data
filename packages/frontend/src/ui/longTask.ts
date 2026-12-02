@@ -26,18 +26,19 @@ export class LongTask extends BaseUI {
     init?: T
   ): Promise<V> {
     const updater = this.startWaiting(options.hideApp ?? false, init);
+    let result: V;
     try {
-      try {
-        return await task(updater);
-      } catch (e) {
-        if (options.defaultErrorHandler ?? true) {
-          await this.ui.popIn.show('error', e instanceof Error ? e.toString() : JSON.stringify(e));
-        }
-        throw e;
-      }
-    } finally {
+      result = await task(updater);
+    } catch (e) {
+      // Stop the spinner before showing the error
       this.stopWaiting(updater);
+      if (options.defaultErrorHandler ?? true) {
+        await this.ui.popIn.show('error', e instanceof Error ? e.toString() : JSON.stringify(e));
+      }
+      throw e;
     }
+    this.stopWaiting(updater);
+    return result;
   }
 
   private startWaiting<T>(hideApp: boolean, init: T): WaitingMessage<T> {
