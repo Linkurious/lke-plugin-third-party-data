@@ -2,6 +2,8 @@ import {NeighborResult, VendorResult} from '../../../../../shared/api/response';
 import {BaseDetailsSearchDriver, flattenJson} from '../baseSearchDriver';
 import {VendorIntegration} from '../../../../../shared/integration/vendorIntegration';
 import {
+  COMPANY_HOUSE_OFFICER_NEIGHBOR,
+  COMPANY_HOUSE_PSC_NEIGHBOR,
   CompanyHouseUk,
   CompanyHouseUkDetailsResponse,
   CompanyHouseUkSearchQuery,
@@ -71,8 +73,8 @@ export class CompanyHouseUkDriver extends BaseDetailsSearchDriver<
       const officers = await this.getCompanyOfficers(integration, result.company_number);
       neighbors.push(
         ...officers.map((o) => ({
-          edgeType: 'HAS_OFFICER',
-          nodeCategory: 'Officer',
+          edgeType: COMPANY_HOUSE_OFFICER_NEIGHBOR.edgeType,
+          nodeCategory: COMPANY_HOUSE_OFFICER_NEIGHBOR.nodeCategory,
           properties: fixLinks(flattenJson(o))
         }))
       );
@@ -84,8 +86,8 @@ export class CompanyHouseUkDriver extends BaseDetailsSearchDriver<
       );
       neighbors.push(
         ...personsWithControl.map((p) => ({
-          edgeType: 'HAS_PERSON_WITH_SIGNIFICANT_CONTROL',
-          nodeCategory: 'PersonWithSignificantControl',
+          edgeType: COMPANY_HOUSE_PSC_NEIGHBOR.edgeType,
+          nodeCategory: COMPANY_HOUSE_PSC_NEIGHBOR.nodeCategory,
           properties: fixLinks(flattenJson(p))
         }))
       );

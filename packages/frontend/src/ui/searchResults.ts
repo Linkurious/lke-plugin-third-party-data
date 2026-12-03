@@ -23,12 +23,7 @@ export class SearchResults extends BaseUI {
       return $elem('p', {class: 'text-center my-3'}, STRINGS.ui.searchResults.noResults);
     }
 
-    const neighbors = response.results.flatMap((r) => r.neighbors ?? []);
-    const canImport = services.canImport(
-      integration,
-      neighbors.map((n) => n.nodeCategory),
-      neighbors.map((n) => n.edgeType)
-    );
+    const canImport = services.canImport(integration);
     const selectedResults = new Set<VendorResult>();
     const selectionText = $elem('div', {class: 'mb-3'});
     const importButton = this.ui.button.create(

@@ -3,6 +3,8 @@ import {
   VendorAdminField,
   VendorField,
   VendorStrategy,
+  NeighborType,
+  VendorNeighborType,
   AbstractFields,
   toVendorFields
 } from './vendorModel';
@@ -40,6 +42,16 @@ export class Vendor<
   get strategy(): VendorStrategy {
     return this.model.strategy;
   }
+  get neighborTypes(): VendorNeighborType[] {
+    return this.model.neighborTypes ?? [];
+  }
+
+  getEnabledNeighborTypes(adminSettings: Record<string, unknown>): NeighborType[] {
+    return this.neighborTypes
+      .filter((t) => t.enabledBy === undefined || adminSettings[t.enabledBy] === true)
+      .map((t) => ({nodeCategory: t.nodeCategory, edgeType: t.edgeType}));
+  }
+
   get outputFields(): VendorField[] {
     return this.model.strategy === 'search'
       ? toVendorFields(this.model.searchResponseFields)

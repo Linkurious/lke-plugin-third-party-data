@@ -1,5 +1,5 @@
 import {MyPluginConfig, MyPluginConfigPublic} from '../../shared/myPluginConfig';
-import {IntegrationModel, IntegrationModelPublic} from '../../shared/integration/IntegrationModel';
+import {IntegrationModel, IntegrationModelUser} from '../../shared/integration/IntegrationModel';
 import {STRINGS} from '../../shared/strings';
 
 import {API} from './api/api';
@@ -87,7 +87,7 @@ export class Configuration {
     return int;
   }
 
-  async getIntegrationPublic(integrationId: string): Promise<IntegrationModelPublic> {
+  async getIntegrationPublic(integrationId: string): Promise<IntegrationModelUser> {
     const config = await this.getConfigPublic();
     const int = config.integrations.find((i) => i.id === integrationId);
     if (!int) {
