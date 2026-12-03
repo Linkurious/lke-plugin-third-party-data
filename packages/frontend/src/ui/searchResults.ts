@@ -24,30 +24,26 @@ export class SearchResults extends BaseUI {
     }
 
     const canImport = services.canImport(integration);
-    const selectedResults = new Set<VendorResult>();
+    const results = new Set<VendorResult>();
     const selectionText = $elem('div', {class: 'mb-3'});
     const importButton = this.ui.button.create(
       STRINGS.ui.searchResults.importSelectionButton,
       {classes: ['mb-2', 'col-5']},
       async () => {
-        await services.importSearchResults(
-          integration,
-          Array.from(selectedResults),
-          response.inputNodeId
-        );
+        await services.importSearchResults(integration, Array.from(results), response.inputNodeId);
       }
     );
 
     function updateSelection(): void {
       selectionText.innerText =
-        selectedResults.size === 1
-          ? STRINGS.ui.searchResults.matchedResultSelected(selectedResults.size)
-          : STRINGS.ui.searchResults.matchedResultsSelected(selectedResults.size);
-      importButton.disabled = selectedResults.size === 0;
+        results.size === 1
+          ? STRINGS.ui.searchResults.matchedResultSelected(results.size)
+          : STRINGS.ui.searchResults.matchedResultsSelected(results.size);
+      importButton.disabled = results.size === 0;
     }
     updateSelection();
 
-    const results = response.results.map((result, index) => {
+    const resultList = response.results.map((result, index) => {
       return $elem('div', {class: 'row mb-3'}, [
         $elem(
           'div',
@@ -59,9 +55,9 @@ export class SearchResults extends BaseUI {
                   {hideLabel: true},
                   (checked) => {
                     if (checked) {
-                      selectedResults.add(result);
-                    } else if (selectedResults.has(result)) {
-                      selectedResults.delete(result);
+                      results.add(result);
+                    } else if (results.has(result)) {
+                      results.delete(result);
                     }
                     updateSelection();
                   }
@@ -131,7 +127,7 @@ export class SearchResults extends BaseUI {
         ]
       : [];
 
-    return $elem('div', {}, [...readOnlyNotice, description, ...results, ...globalButtons]);
+    return $elem('div', {}, [...readOnlyNotice, description, ...resultList, ...globalButtons]);
   }
 
   private getSearchResultProperties(
