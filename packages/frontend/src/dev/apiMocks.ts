@@ -2,7 +2,8 @@ import {User} from '@linkurious/rest-client';
 
 import {
   IntegrationModel,
-  IntegrationModelPublic
+  IntegrationModelPublic,
+  IntegrationModelUser
 } from '../../../shared/integration/IntegrationModel.ts';
 
 import {ApiMock} from './devServer';
@@ -56,6 +57,11 @@ const publicIntegrationModel: IntegrationModelPublic = {
   ]
 };
 
+const userIntegrationModel: IntegrationModelUser = {
+  ...publicIntegrationModel,
+  neighborTypes: []
+};
+
 const adminIntegrationModel: IntegrationModel = {
   ...publicIntegrationModel,
   adminSettings: {
@@ -78,7 +84,7 @@ export const API_MOCKS: ApiMock[] = [
     response: {
       body: {
         basePath: '3d',
-        integrations: [publicIntegrationModel]
+        integrations: [userIntegrationModel]
       }
     }
   },

@@ -1,7 +1,10 @@
 import {LkEdge, LkError, LkNode, Response, User} from '@linkurious/rest-client';
 
 import {VendorResult} from '../../shared/api/response';
-import {IntegrationModelPublic} from '../../shared/integration/IntegrationModel';
+import {
+  IntegrationModelPublic,
+  IntegrationModelUser
+} from '../../shared/integration/IntegrationModel';
 import {VendorIntegrationPublic} from '../../shared/integration/vendorIntegrationPublic';
 import {asError, clone, randomString} from '../../shared/utils';
 import {STRINGS} from '../../shared/strings';
@@ -120,20 +123,16 @@ export class ServiceFacade {
   }
 
   /**
-   * Whether the current user has write access, in the integration's data-source, to the
-   * integration's output node category and edge type, plus the given additional node categories
-   * and edge types (e.g. those of the result neighbors).
+   * Whether the current user has write access, in the integration's data-source, to everything an
+   * import can create: the integration's output node category and edge type, and the types of the
+   * neighbors created along with a result.
    */
-  public canImport(
-    integration: IntegrationModelPublic,
-    additionalNodeCategories: string[] = [],
-    additionalEdgeTypes: string[] = []
-  ): boolean {
+  public canImport(integration: IntegrationModelUser): boolean {
     return canWrite(
       this.currentUser,
       integration.sourceKey,
-      [integration.outputNodeCategory, ...additionalNodeCategories],
-      [integration.outputEdgeType, ...additionalEdgeTypes]
+      [integration.outputNodeCategory, ...integration.neighborTypes.map((n) => n.nodeCategory)],
+      [integration.outputEdgeType, ...integration.neighborTypes.map((n) => n.edgeType)]
     );
   }
 

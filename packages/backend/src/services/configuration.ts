@@ -31,9 +31,11 @@ export class Configuration {
     const configClone = clone(this.config);
     return {
       basePath: configClone.basePath,
-      integrations: (configClone.integrations ?? []).map((integration) => ({
+      integrations: (configClone.integrations ?? []).map(({adminSettings, ...integration}) => ({
         ...integration,
-        adminSettings: undefined
+        neighborTypes: Vendors.getVendorByKey(integration.vendorKey).getEnabledNeighborTypes(
+          adminSettings
+        )
       }))
     };
   }

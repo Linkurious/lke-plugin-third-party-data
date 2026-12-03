@@ -1,3 +1,5 @@
+import {NeighborType} from '../vendor/vendorModel';
+
 export interface IntegrationModelPublic {
   id: string;
   vendorKey: string;
@@ -9,6 +11,10 @@ export interface IntegrationModelPublic {
   outputNodeCategory: string;
   outputEdgeType: string;
   outputNodeFieldMapping: FieldMapping[];
+}
+
+export interface IntegrationModelUser extends IntegrationModelPublic {
+  neighborTypes: NeighborType[];
 }
 
 export interface IntegrationModel extends IntegrationModelPublic {

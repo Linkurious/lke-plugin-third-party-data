@@ -1,4 +1,10 @@
 import {Vendor} from '../vendor';
+import {VendorNeighborType} from '../vendorModel';
+
+export const CIFAS_SUBJECT_NEIGHBOR: VendorNeighborType = {
+  nodeCategory: 'CIFAS_Subject',
+  edgeType: 'HAS_SUBJECT'
+};
 
 export class Cifas extends Vendor<CifasSearchQuery, CifasSearchResponse, CifasDetailsResponse> {
   constructor() {
@@ -6,6 +12,7 @@ export class Cifas extends Vendor<CifasSearchQuery, CifasSearchResponse, CifasDe
       key: 'cifas',
       name: 'CIFAS',
       strategy: 'searchAndDetails',
+      neighborTypes: [CIFAS_SUBJECT_NEIGHBOR],
       description: `Search the <a target="_blank" rel="noopener noreferrer" href="https://www.cifas.org.uk/fraud-prevention-community/combined-threat-protect/national-fraud-database">CIFAS National Fraud Database (NFD)</a>`,
       adminFields: [
         {
