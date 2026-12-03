@@ -19,7 +19,13 @@ const mockUser: User = {
   id: 1,
   groups: [{uuid: '5', name: 'admin', id: 5, sourceKey: '*'}],
   actions: {},
-  accessRights: {},
+  accessRights: {
+    '*': {
+      alerts: {read: []},
+      nodes: {edit: ['*'], write: ['*']},
+      edges: {edit: ['*'], write: ['*']}
+    }
+  },
   createdAt: '2021-01-01T00:00:00.000Z',
   updatedAt: '2021-01-01T00:00:00.000Z',
   preferences: {pinOnDrag: false, locale: 'en', incrementalLayout: false, nodeSnapping: false},
