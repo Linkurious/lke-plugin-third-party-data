@@ -1,7 +1,10 @@
 import {LkEdge, LkError, LkNode, Response, User} from '@linkurious/rest-client';
 
 import {VendorResult} from '../../shared/api/response';
-import {IntegrationModelPublic} from '../../shared/integration/IntegrationModel';
+import {
+  IntegrationModelPublic,
+  IntegrationModelUser
+} from '../../shared/integration/IntegrationModel';
 import {VendorIntegrationPublic} from '../../shared/integration/vendorIntegrationPublic';
 import {asError, clone, randomString} from '../../shared/utils';
 import {STRINGS} from '../../shared/strings';
@@ -13,6 +16,7 @@ import {SearchSuccessState, UrlParams} from './urlParams';
 import {Configuration} from './configuration';
 import {$elem} from './ui/uiUtils.ts';
 import {BulkCreateHelper} from './api/bulkCreateHelper.ts';
+import {canWrite} from './accessRights.ts';
 
 export class ServiceFacade {
   private readonly urlParams;
@@ -20,6 +24,7 @@ export class ServiceFacade {
   public readonly api: API;
   public readonly schema: Schema;
   public readonly config: Configuration;
+  private currentUser: User | undefined;
 
   public constructor() {
     this.api = new API();
@@ -40,6 +45,7 @@ export class ServiceFacade {
         try {
           const rCurrentUser = await this.getCurrentUser();
           if (rCurrentUser.isSuccess()) {
+            this.currentUser = rCurrentUser.body;
             // initialize ui (bind buttons etc)
             this.ui.init(rCurrentUser.body);
 
@@ -114,6 +120,20 @@ export class ServiceFacade {
       await this.config.saveExistingIntegration(newModel);
       p.update(STRINGS.ui.global.done);
     });
+  }
+
+  /**
+   * Whether the current user has write access, in the integration's data-source, to everything an
+   * import can create: the integration's output node category and edge type, and the types of the
+   * neighbors created along with a result.
+   */
+  public canImport(integration: IntegrationModelUser): boolean {
+    return canWrite(
+      this.currentUser,
+      integration.sourceKey,
+      [integration.outputNodeCategory, ...integration.neighborTypes.map((n) => n.nodeCategory)],
+      [integration.outputEdgeType, ...integration.neighborTypes.map((n) => n.edgeType)]
+    );
   }
 
   public async importSearchResults(

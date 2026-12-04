@@ -222,7 +222,8 @@ export const STRINGS = {
         `${count} matched results selected for import`,
       importButton: `Import result`,
       importSelectionButton: `Import`,
-      cancelButton: `Cancel`
+      cancelButton: `Cancel`,
+      readOnly: `You don't have write access to the data-source: search results can be consulted but not imported.`
     },
     editIntegration: {
       savingNewIntegration: 'Saving new integration...',
