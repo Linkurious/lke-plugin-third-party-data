@@ -47,20 +47,17 @@ export function addSelect<T extends string = string>(
   const select = document.createElement('select');
   select.classList.add('form-select');
   select.id = id;
-  let first = true;
+  // select the requested key if it is one of the choices, otherwise fall back to the first choice
+  const selectedKey: T | undefined =
+    options.selectedKey !== undefined && choices.some((c) => c.key === options.selectedKey)
+      ? options.selectedKey
+      : choices[0]?.key;
   for (const choice of choices) {
-    let selectedKey: string | undefined = undefined;
-    if (options.selectedKey) {
-      if (choice.key === options.selectedKey) {
-        selectedKey = choice.key;
-        setTimeout(() => onChange(choice.key));
-      }
-    } else if (first) {
-      selectedKey = choice.key;
-      setTimeout(() => onChange(choice.key));
-    }
-    select.options.add(new Option(choice.value, choice.key, first, choice.key === selectedKey));
-    first = false;
+    const isSelected = choice.key === selectedKey;
+    select.options.add(new Option(choice.value, choice.key, isSelected, isSelected));
+  }
+  if (selectedKey !== undefined) {
+    setTimeout(() => onChange(selectedKey));
   }
   select.addEventListener('change', () => {
     onChange(select.value as T);

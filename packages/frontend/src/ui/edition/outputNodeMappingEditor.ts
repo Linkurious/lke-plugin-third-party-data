@@ -56,6 +56,10 @@ export class OutputNodeMappingEditor extends AbstractMappingEditor {
     // get the list of legal field types for the target node property type
     const validTypes = IntegrationModelChecker.getLegalValueTypeForProperty(targetPropertyType);
     if (!validTypes.length) {
+      if (this.newModel.type === 'property') {
+        // no API field can be mapped to this node property: forget the previous one
+        delete this.newModel.inputPropertyKey;
+      }
       return;
     }
     if (this.newModel.type === 'constant') {
@@ -73,9 +77,15 @@ export class OutputNodeMappingEditor extends AbstractMappingEditor {
         key: vf.key,
         value: this.renderVendorField(vf)
       }));
+    // keep the previously selected API field if still compatible with the selected node property
+    let selectedKey: string | undefined;
+    if (this.newModel.type === 'property') {
+      selectedKey = this.newModel.inputPropertyKey;
+      delete this.newModel.inputPropertyKey;
+    }
     addSelect(
       parent,
-      {label: STRINGS.ui.outputMappingEditor.apiFieldLabel},
+      {label: STRINGS.ui.outputMappingEditor.apiFieldLabel, selectedKey: selectedKey},
       'details-mapping-source-field-select',
       outputFields,
       (sourceFieldKey) => {
