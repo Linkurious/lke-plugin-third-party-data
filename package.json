@@ -11,7 +11,7 @@
     "url": "https://github.com/Linkurious/lke-plugin-third-party-data"
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.14.0"
   },
   "author": {
     "name": "David Rapin",
