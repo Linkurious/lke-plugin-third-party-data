@@ -1,4 +1,5 @@
 import * as express from 'express';
+import {User} from '@linkurious/rest-client';
 
 import {MyPluginConfig, MyPluginConfigPublic} from '../../../shared/myPluginConfig';
 import {clone} from '../../../shared/utils';
@@ -9,6 +10,7 @@ import {ConfigOptions} from '../models/configOptions';
 import {Vendors} from '../../../shared/vendor/vendors';
 
 import {Logger} from './logger';
+import {AccessRights} from './accessRights';
 
 type RequiredFields<T, K extends keyof T> = T & Required<Pick<T, K>>;
 
@@ -27,15 +29,14 @@ export class Configuration {
     this.config = Configuration.validate(config);
   }
 
-  getPublicConfig(): MyPluginConfigPublic {
+  getPublicConfig(user?: User): MyPluginConfigPublic {
     const configClone = clone(this.config);
     return {
       basePath: configClone.basePath,
-      integrations: (configClone.integrations ?? []).map(({adminSettings, ...integration}) => ({
+      integrations: (configClone.integrations ?? []).map((integration) => ({
         ...integration,
-        neighborTypes: Vendors.getVendorByKey(integration.vendorKey).getEnabledNeighborTypes(
-          adminSettings
-        )
+        adminSettings: undefined,
+        canImportResults: AccessRights.canWriteItemTypes(user, integration)
       }))
     };
   }

@@ -59,7 +59,7 @@ const publicIntegrationModel: IntegrationModelPublic = {
 
 const userIntegrationModel: IntegrationModelUser = {
   ...publicIntegrationModel,
-  neighborTypes: []
+  canImportResults: true
 };
 
 const adminIntegrationModel: IntegrationModel = {

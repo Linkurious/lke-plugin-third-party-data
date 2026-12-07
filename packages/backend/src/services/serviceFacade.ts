@@ -1,4 +1,4 @@
-import {PluginRouteOptions, RestClient} from '@linkurious/rest-client';
+import {PluginRouteOptions, RestClient, User} from '@linkurious/rest-client';
 import * as express from 'express';
 
 import {MyPluginConfig, MyPluginConfigPublic} from '../../../shared/myPluginConfig';
@@ -49,10 +49,18 @@ export class ServiceFacade {
     });
   }
 
-  async currentUserIsAdmin(req: express.Request): Promise<boolean> {
+  private async getUser(req: express.Request): Promise<User | undefined> {
     const user = await this.api.server(req).auth.getCurrentUser();
     if (user.isSuccess()) {
-      return !!user.body.groups.find((g) => g.name === 'admin');
+      return user.body;
+    }
+    return undefined;
+  }
+
+  async currentUserIsAdmin(req: express.Request): Promise<boolean> {
+    const user = await this.getUser(req);
+    if (user) {
+      return !!user.groups.find((g) => g.name === 'admin');
     }
     return false;
   }
@@ -75,8 +83,9 @@ export class ServiceFacade {
     this.postMetadata();
   }
 
-  async getConfigUser(): Promise<MyPluginConfigPublic & ApiResponse> {
-    return this.config.getPublicConfig();
+  async getConfigUser(req: express.Request): Promise<MyPluginConfigPublic & ApiResponse> {
+    const user = await this.getUser(req);
+    return this.config.getPublicConfig(user);
   }
 
   async search(

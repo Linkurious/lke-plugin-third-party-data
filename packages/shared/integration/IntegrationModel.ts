@@ -1,5 +1,3 @@
-import {NeighborType} from '../vendor/vendorModel';
-
 export interface IntegrationModelPublic {
   id: string;
   vendorKey: string;
@@ -14,7 +12,7 @@ export interface IntegrationModelPublic {
 }
 
 export interface IntegrationModelUser extends IntegrationModelPublic {
-  neighborTypes: NeighborType[];
+  canImportResults: boolean;
 }
 
 export interface IntegrationModel extends IntegrationModelPublic {

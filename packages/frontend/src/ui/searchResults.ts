@@ -23,7 +23,7 @@ export class SearchResults extends BaseUI {
       return $elem('p', {class: 'text-center my-3'}, STRINGS.ui.searchResults.noResults);
     }
 
-    const canImport = services.canImport(integration);
+    const canImport = integration.canImportResults;
     const results = new Set<VendorResult>();
     const selectionText = $elem('div', {class: 'mb-3'});
     const importButton = this.ui.button.create(
