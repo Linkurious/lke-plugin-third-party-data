@@ -4,13 +4,13 @@ import {VendorNeighborType} from '../vendorModel';
 export const COMPANY_HOUSE_OFFICER_NEIGHBOR: VendorNeighborType = {
   nodeCategory: 'Officer',
   edgeType: 'HAS_OFFICER',
-  enabledBy: 'officers'
+  isEnabled: (adminSettings) => adminSettings['officers'] === true
 };
 
 export const COMPANY_HOUSE_PSC_NEIGHBOR: VendorNeighborType = {
   nodeCategory: 'PersonWithSignificantControl',
   edgeType: 'HAS_PERSON_WITH_SIGNIFICANT_CONTROL',
-  enabledBy: 'persons-with-significant-control'
+  isEnabled: (adminSettings) => adminSettings['persons-with-significant-control'] === true
 };
 
 export class CompanyHouseUk extends Vendor<

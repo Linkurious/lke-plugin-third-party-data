@@ -48,7 +48,7 @@ export class Vendor<
 
   getEnabledNeighborTypes(adminSettings: Record<string, unknown>): NeighborType[] {
     return this.neighborTypes
-      .filter((t) => t.enabledBy === undefined || adminSettings[t.enabledBy] === true)
+      .filter((t) => (t.isEnabled ? t.isEnabled(adminSettings) : true))
       .map((t) => ({nodeCategory: t.nodeCategory, edgeType: t.edgeType}));
   }
 

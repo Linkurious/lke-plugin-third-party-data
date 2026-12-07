@@ -42,8 +42,7 @@ export interface NeighborType {
 }
 
 export interface VendorNeighborType extends NeighborType {
-  /** key of the boolean admin setting enabling these neighbors (always enabled if not set) */
-  enabledBy?: string;
+  isEnabled?: (adminSettings: Record<string, unknown>) => boolean;
 }
 
 export type VendorStrategy = 'search' | 'searchAndDetails';
