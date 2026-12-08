@@ -18,6 +18,7 @@ export interface BaseVendorModel<
   readonly searchResponseFields: FieldsDescription<SR>;
   readonly adminFields: VendorAdminField[];
   readonly detailsResponseFields?: FieldsDescription<DR>;
+  readonly neighborTypes?: VendorNeighborType[];
 }
 
 export interface VendorModelSearch<
@@ -33,6 +34,15 @@ export interface VendorModelSearchAndDetails<
   DR extends AbstractFields
 > extends BaseVendorModel<'searchAndDetails', SQ, SR, DR> {
   readonly detailsResponseFields: FieldsDescription<DR>;
+}
+
+export interface NeighborType {
+  nodeCategory: string;
+  edgeType: string;
+}
+
+export interface VendorNeighborType extends NeighborType {
+  isEnabled?: (adminSettings: Record<string, unknown>) => boolean;
 }
 
 export type VendorStrategy = 'search' | 'searchAndDetails';

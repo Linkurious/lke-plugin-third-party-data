@@ -1,4 +1,17 @@
 import {Vendor} from '../vendor';
+import {VendorNeighborType} from '../vendorModel';
+
+export const COMPANY_HOUSE_OFFICER_NEIGHBOR: VendorNeighborType = {
+  nodeCategory: 'Officer',
+  edgeType: 'HAS_OFFICER',
+  isEnabled: (adminSettings) => adminSettings['officers'] === true
+};
+
+export const COMPANY_HOUSE_PSC_NEIGHBOR: VendorNeighborType = {
+  nodeCategory: 'PersonWithSignificantControl',
+  edgeType: 'HAS_PERSON_WITH_SIGNIFICANT_CONTROL',
+  isEnabled: (adminSettings) => adminSettings['persons-with-significant-control'] === true
+};
 
 export class CompanyHouseUk extends Vendor<
   CompanyHouseUkSearchQuery,
@@ -9,6 +22,7 @@ export class CompanyHouseUk extends Vendor<
       key: 'company-house-uk',
       name: 'Company House UK',
       strategy: 'searchAndDetails',
+      neighborTypes: [COMPANY_HOUSE_OFFICER_NEIGHBOR, COMPANY_HOUSE_PSC_NEIGHBOR],
       description: `Search for companies using the Company House UK API, see <a target="_blank" href="https://developer.company-information.service.gov.uk/">details</a>`,
       adminFields: [
         {type: 'string', key: 'apiKey', name: 'API Key', required: true},

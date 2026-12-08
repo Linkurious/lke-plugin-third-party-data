@@ -2,7 +2,8 @@ import {User} from '@linkurious/rest-client';
 
 import {
   IntegrationModel,
-  IntegrationModelPublic
+  IntegrationModelPublic,
+  IntegrationModelUser
 } from '../../../shared/integration/IntegrationModel.ts';
 
 import {ApiMock} from './devServer';
@@ -19,7 +20,13 @@ const mockUser: User = {
   id: 1,
   groups: [{uuid: '5', name: 'admin', id: 5, sourceKey: '*'}],
   actions: {},
-  accessRights: {},
+  accessRights: {
+    '*': {
+      alerts: {read: []},
+      nodes: {edit: ['*'], write: ['*']},
+      edges: {edit: ['*'], write: ['*']}
+    }
+  },
   createdAt: '2021-01-01T00:00:00.000Z',
   updatedAt: '2021-01-01T00:00:00.000Z',
   preferences: {pinOnDrag: false, locale: 'en', incrementalLayout: false, nodeSnapping: false},
@@ -50,6 +57,11 @@ const publicIntegrationModel: IntegrationModelPublic = {
   ]
 };
 
+const userIntegrationModel: IntegrationModelUser = {
+  ...publicIntegrationModel,
+  canImportResults: true
+};
+
 const adminIntegrationModel: IntegrationModel = {
   ...publicIntegrationModel,
   adminSettings: {
@@ -72,7 +84,7 @@ export const API_MOCKS: ApiMock[] = [
     response: {
       body: {
         basePath: '3d',
-        integrations: [publicIntegrationModel]
+        integrations: [userIntegrationModel]
       }
     }
   },

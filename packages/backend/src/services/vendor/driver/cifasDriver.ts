@@ -7,6 +7,7 @@ import {BaseDetailsSearchDriver, flattenJson} from '../baseSearchDriver';
 import {VendorIntegration} from '../../../../../shared/integration/vendorIntegration';
 import {
   Cifas,
+  CIFAS_SUBJECT_NEIGHBOR,
   CifasBankOrBuildingSocietyAccount,
   CifasDetailsResponse,
   CifasDocument,
@@ -283,8 +284,8 @@ export function extractCifasSubjectNeighbors(cifasCase: CifasCaseBody): Neighbor
       birthDate: subject.birthDate
     });
     return {
-      edgeType: 'HAS_SUBJECT',
-      nodeCategory: 'CIFAS_Subject',
+      edgeType: CIFAS_SUBJECT_NEIGHBOR.edgeType,
+      nodeCategory: CIFAS_SUBJECT_NEIGHBOR.nodeCategory,
       keyProperty: 'subjectId',
       edgeKeyProperty: 'subjectId',
       properties: properties
