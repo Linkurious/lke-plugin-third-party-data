@@ -1,6 +1,6 @@
 {
   "name": "backend",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "scripts": {
     "start": "node ../../dist/backend/src/dev/server.js",
     "build": "tsc -b",

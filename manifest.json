@@ -1,6 +1,6 @@
 {
   "name": "third-party-data",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "pluginApiVersion": "1.0.0",
   "publicRoute": "dist/frontend",
   "singlePageAppIndex": "index.html",
