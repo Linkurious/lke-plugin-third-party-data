@@ -34,8 +34,8 @@ export = function (pluginInterface: PluginRouteOptions<MyPluginConfig>): void {
 
   pluginInterface.router.get(
     '/config',
-    respond(async () => {
-      return services.getConfigUser();
+    respond(async (req: Request) => {
+      return services.getConfigUser(req);
     })
   );
 

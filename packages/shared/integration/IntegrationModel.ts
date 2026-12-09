@@ -11,6 +11,10 @@ export interface IntegrationModelPublic {
   outputNodeFieldMapping: FieldMapping[];
 }
 
+export interface IntegrationModelUser extends IntegrationModelPublic {
+  canImportResults: boolean;
+}
+
 export interface IntegrationModel extends IntegrationModelPublic {
   adminSettings: Record<string, string | boolean | undefined>;
 }
