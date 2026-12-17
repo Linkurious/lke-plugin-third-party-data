@@ -22,6 +22,8 @@ An **API integration** is a configuration that contains:
 ## Supported APIs
 - [Annuaire des Entreprises (data.gouv.fr)](https://annuaire-entreprises.data.gouv.fr/)
 - [Company House (gov.uk)](https://find-and-update.company-information.service.gov.uk/)
+- [OpenSanctions](https://www.opensanctions.org/docs/api/) (sanctions, PEPs and watchlist screening)
+- [OSINT Industries](https://api.osint.industries/misc/docs) (online accounts and breaches linked to an email, phone, username or name)
 
 If you would like to use other APIs with this plugin, please [💌 **get in touch**](https://linkurious.com/contact-us/).
 
