@@ -15,12 +15,16 @@ import {AnnuaireEntreprisesDriver} from './driver/annuaireEntreprisesDriver';
 import {DnbPeopleLookupDriver} from './driver/dnbPeopleLookupDriver';
 import {CompanyHouseUkDriver} from './driver/companyHouseUkDriver';
 import {CifasDriver} from './driver/cifasDriver';
+import {OpenSanctionsDriver} from './driver/openSanctionsDriver';
+import {OsintIndustriesDriver} from './driver/osintIndustriesDriver';
 
 const SEARCH_DRIVERS: SearchDriver[] = [
   new AnnuaireEntreprisesDriver(),
   new DnbPeopleLookupDriver(),
   new CompanyHouseUkDriver(),
-  new CifasDriver()
+  new CifasDriver(),
+  new OpenSanctionsDriver(),
+  new OsintIndustriesDriver()
 ];
 
 export class Searcher extends WithLogger {
